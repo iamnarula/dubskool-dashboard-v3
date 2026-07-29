@@ -1,0 +1,9 @@
+{
+  "name": "dubskool-dashboard-v3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Public mock-data implementation of the Dubskool Voice OS dashboard.",
+  "scripts": {
+    "start": "python3 -m http.server 4174 --bind 127.0.0.1"
+  }
+}

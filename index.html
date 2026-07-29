@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11110f" />
+    <meta name="description" content="Dubskool Voice OS — voices, artists, partners, opportunities and finance in one operating console." />
+    <title>Dubskool — Voice OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand-row">
+          <img class="brand-logo" src="./assets/dubskool-logo.png" alt="Dubskool" />
+          <div><div class="wordmark">DUBSKOOL</div><div class="product-label">VOICE OS</div></div>
+        </div>
+
+        <nav class="nav-group" aria-label="Workspace navigation">
+          <p class="nav-eyebrow">WORKSPACE</p>
+          <button class="nav-item active" type="button" data-page="overview"><span class="nav-symbol">⌂</span><span>Overview</span></button>
+          <button class="nav-item" type="button" data-page="stats"><span class="nav-symbol">⌁</span><span>Stats</span></button>
+          <button class="nav-item" type="button" data-page="voices"><span class="nav-symbol">◉</span><span>Voices</span><span class="nav-count">481</span></button>
+          <button class="nav-item" type="button" data-page="artists"><span class="nav-symbol">◎</span><span>Artists</span></button>
+          <button class="nav-item" type="button" data-page="pipeline"><span class="nav-symbol">⌁</span><span>Pipeline</span><span class="nav-count warning">17</span></button>
+          <button class="nav-item" type="button" data-page="grow"><span class="nav-symbol">↗</span><span>Grow</span><span class="nav-count warning">9</span></button>
+          <p class="nav-eyebrow nav-eyebrow-spaced">OPERATIONS</p>
+          <button class="nav-item" type="button" data-page="activity"><span class="nav-symbol">◫</span><span>Activity</span></button>
+          <button class="nav-item" type="button" data-page="finance"><span class="nav-symbol">₹</span><span>Finance</span></button>
+        </nav>
+
+        <div class="desk-card">
+          <div class="desk-card-top"><span class="eyebrow">TODAY’S DESK</span><span class="signal-dot"></span></div>
+          <strong>9 voices need a human read</strong>
+          <p>Finish opinion checks before tonight’s Grow matching run.</p>
+          <button id="openQueueButton" class="text-button" type="button">Open first action <span>→</span></button>
+        </div>
+
+        <button class="profile-card" id="profileButton" type="button" aria-expanded="false">
+          <span class="avatar-planet user-planet avatar-prashant" aria-label="Prashant profile image"></span>
+          <span class="profile-copy"><strong>Prashant</strong><small>L0 workspace</small></span>
+          <span class="profile-chevron">⌄</span>
+        </button>
+
+        <div class="profile-menu" id="profileMenu" aria-hidden="true">
+          <div class="account-head">
+            <span class="avatar-planet account-planet avatar-prashant"></span>
+            <div><strong>Prashant Narula</strong><small>voiceos@dubskool.com</small><span>Administrator</span></div>
+          </div>
+          <button class="account-switcher" type="button" data-action="switch-account"><span><small>WORKING AS</small><strong>Dubskool Console</strong></span><b>⌄</b></button>
+          <div class="menu-section">
+            <span class="menu-label">ACCOUNT</span>
+            <button type="button"><i>✉</i><span>Inbox</span><b>4</b></button>
+            <button type="button"><i>◎</i><span>Team</span></button>
+            <button type="button"><i>✓</i><span>Approvals</span><b>7</b></button>
+            <button type="button"><i>◇</i><span>Role &amp; access</span></button>
+            <button type="button" data-action="environment-keys"><i>⌘</i><span>Environment keys</span><b>L0</b></button>
+          </div>
+          <div class="menu-section">
+            <span class="menu-label">REFERENCE</span>
+            <button type="button"><i>↗</i><span>Resources</span></button>
+            <button type="button"><i>✦</i><span>AINAA</span></button>
+          </div>
+          <div class="menu-footer">
+            <button type="button" data-action="theme"><span>Light mode</span><i class="theme-track"><b></b></i></button>
+            <button type="button"><span>Sign out</span><i>↗</i></button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="work-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><strong id="breadcrumbTitle">Overview</strong><span>/</span><span id="breadcrumbDetail">Daily desk</span></div>
+          <div class="global-search-shell">
+            <label class="global-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="globalSearch" type="search" placeholder="Search the whole workspace…" autocomplete="off" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <div class="search-dropdown" id="searchDropdown" aria-label="Universal search results"></div>
+          </div>
+          <div class="top-actions">
+            <button class="connection-button" id="connectionButton" type="button"><span class="connection-dot"></span><span class="connection-label">Live</span></button>
+            <button class="jobs-button" id="jobsButton" type="button" aria-expanded="false">Jobs <span class="job-count" id="jobCount">1</span></button>
+            <button class="icon-button" type="button" aria-label="Notifications"><span>◌</span><i></i></button>
+          </div>
+        </header>
+        <main class="dashboard" id="dashboard"></main>
+      </section>
+    </div>
+
+    <div class="overlay-scrim" id="overlayScrim"></div>
+    <aside class="inspector" id="inspector" aria-label="Universal Inspector Card" aria-hidden="true">
+      <div class="inspector-header">
+        <div><span class="eyebrow">UIC · CONTEXT</span><strong id="inspectorLabel">Universal inspector</strong></div>
+        <button class="close-inspector" id="closeInspector" type="button" aria-label="Close inspector">×</button>
+      </div>
+      <div class="inspector-body" id="inspectorBody"></div>
+    </aside>
+
+    <section class="metric-modal" id="metricModal" role="dialog" aria-modal="true" aria-labelledby="metricTitle" aria-hidden="true">
+      <div id="metricModalBody"></div>
+    </section>
+
+    <section class="utility-modal" id="utilityModal" role="dialog" aria-modal="true" aria-labelledby="utilityTitle" aria-hidden="true">
+      <div id="utilityModalBody"></div>
+    </section>
+
+    <div class="jobs-popover" id="jobsPopover" aria-hidden="true">
+      <div class="jobs-header"><div><span class="eyebrow">BACKGROUND WORK</span><h3>Jobs</h3></div><button id="closeJobs" type="button" aria-label="Close jobs">×</button></div>
+      <div class="job-item">
+        <div class="job-icon spinning">↻</div>
+        <div class="job-main"><div><strong id="jobTitle">Refresh UIC summaries</strong><span id="jobPercent">62%</span></div><p id="jobDetail">31 of 50 voices processed</p><div class="job-progress"><i id="jobProgress" style="width:62%"></i></div></div>
+      </div>
+      <button class="job-history-button" type="button">View job history <span>→</span></button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-icon">✓</span>
+      <div><strong id="toastTitle">Saved</strong><small id="toastMessage">Queue updated</small></div>
+    </div>
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
