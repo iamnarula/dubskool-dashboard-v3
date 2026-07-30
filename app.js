@@ -482,7 +482,7 @@ function renderPage() {
   els.dashboard.innerHTML = templates[state.page]();
   const [title, detail] = pageMeta[state.page];
   els.breadcrumbTitle.textContent = title; els.breadcrumbDetail.textContent = detail;
-  document.title = `Dubskool — ${title} preview`;
+  document.title = `Dubskool — ${title}`;
   document.querySelectorAll("[data-page]").forEach((button) => button.classList.toggle("active", button.dataset.page === state.page));
   refreshPlanets();
 }
@@ -868,7 +868,7 @@ document.addEventListener("click", (event) => {
   if (event.target.closest("[data-close-utility]")) { closeUtility(); return; }
   const removeKey = event.target.closest("[data-remove-key]"); if (removeKey) {
     state.environmentKeys = state.environmentKeys.filter((key) => key.id !== removeKey.dataset.removeKey);
-    renderEnvironmentKeys(); showToast("Key disabled", "Mock access was removed from this preview session."); return;
+    renderEnvironmentKeys(); showToast("Key disabled", "Mock access was removed from this demo session."); return;
   }
   const globalResult = event.target.closest("[data-global-type]"); if (globalResult) { openGlobalResult(globalResult); return; }
   const tab = event.target.closest("[data-page-tab]"); if (tab) { state.pageTabs[state.page] = tab.dataset.pageTab; renderPage(); return; }
@@ -888,7 +888,7 @@ document.addEventListener("click", (event) => {
   else if (action === "new-voice" || action === "new-pipeline") showToast("Prototype action", "No production data is changed.");
   else if (action === "save-opinion") saveHumanOpinion();
   else if (action === "uic-next") { closeUIC(); showToast("Review saved", "The next queue item is ready."); }
-  else if (action === "theme") showToast("Theme preview", "The production preference would persist per account.");
+  else if (action === "theme") showToast("Theme demo", "The production preference would persist per account.");
   else if (action === "switch-account") showToast("Account switcher", "Production supports saved accounts and role-aware menus.");
   else if (action === "environment-keys") openEnvironmentKeys();
   if (!event.target.closest(".global-search-shell")) els.searchDropdown.classList.remove("open");

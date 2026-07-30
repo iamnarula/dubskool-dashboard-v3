@@ -4,6 +4,11 @@
   "private": true,
   "description": "Public mock-data implementation of the Dubskool Voice OS dashboard.",
   "scripts": {
-    "start": "python3 -m http.server 4174 --bind 127.0.0.1"
+    "start": "python3 -m http.server 4174 --bind 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.115.0"
   }
 }

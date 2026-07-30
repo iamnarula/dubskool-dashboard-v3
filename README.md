@@ -4,6 +4,8 @@ A public, mock-data implementation of Dubskool’s operating dashboard. It keeps
 current console’s typography and warm studio visual language while making the full
 workspace easy to evaluate without production access.
 
+[Open the live Cloudflare Worker](https://dubskool-v3.narula-prashant.workers.dev)
+
 ![Dubskool Voice OS dashboard](./preview.jpg)
 
 ## Included
@@ -31,6 +33,16 @@ npm start
 ```
 
 Then open [http://127.0.0.1:4174](http://127.0.0.1:4174).
+
+## Deploy
+
+The public site is packaged into `dist/` and deployed as an isolated Cloudflare
+Worker named `dubskool-v3`.
+
+```sh
+npm install
+npm run deploy
+```
 
 ## Production notes
 
