@@ -23,11 +23,12 @@
           <p class="nav-eyebrow">WORKSPACE</p>
           <button class="nav-item active" type="button" data-page="overview"><span class="nav-symbol">⌂</span><span>Overview</span></button>
           <button class="nav-item" type="button" data-page="stats"><span class="nav-symbol">⌁</span><span>Stats</span></button>
-          <button class="nav-item" type="button" data-page="voices"><span class="nav-symbol">◉</span><span>Voices</span><span class="nav-count">481</span></button>
+          <button class="nav-item" type="button" data-page="voices"><span class="nav-symbol">◉</span><span>Voices</span><span class="nav-count" id="voiceNavCount">8</span></button>
           <button class="nav-item" type="button" data-page="artists"><span class="nav-symbol">◎</span><span>Artists</span></button>
-          <button class="nav-item" type="button" data-page="pipeline"><span class="nav-symbol">⌁</span><span>Pipeline</span><span class="nav-count warning">17</span></button>
-          <button class="nav-item" type="button" data-page="grow"><span class="nav-symbol">↗</span><span>Grow</span><span class="nav-count warning">9</span></button>
+          <button class="nav-item" type="button" data-page="pipeline"><span class="nav-symbol">⌁</span><span>Pipeline</span><span class="nav-count warning" id="pipelineNavCount">8</span></button>
+          <button class="nav-item" type="button" data-page="grow"><span class="nav-symbol">↗</span><span>Grow</span><span class="nav-count warning" id="growNavCount">4</span></button>
           <p class="nav-eyebrow nav-eyebrow-spaced">OPERATIONS</p>
+          <button class="nav-item" type="button" data-page="tasks"><span class="nav-symbol">✓</span><span>Tasks</span><span class="nav-count warning" id="taskNavCount">8</span></button>
           <button class="nav-item" type="button" data-page="activity"><span class="nav-symbol">◫</span><span>Activity</span></button>
           <button class="nav-item" type="button" data-page="finance"><span class="nav-symbol">₹</span><span>Finance</span></button>
         </nav>
@@ -53,20 +54,20 @@
           <button class="account-switcher" type="button" data-action="switch-account"><span><small>WORKING AS</small><strong>Dubskool Console</strong></span><b>⌄</b></button>
           <div class="menu-section">
             <span class="menu-label">ACCOUNT</span>
-            <button type="button"><i>✉</i><span>Inbox</span><b>4</b></button>
-            <button type="button"><i>◎</i><span>Team</span></button>
-            <button type="button"><i>✓</i><span>Approvals</span><b>7</b></button>
-            <button type="button"><i>◇</i><span>Role &amp; access</span></button>
+            <button type="button" data-action="inbox"><i>✉</i><span>Inbox</span><b id="inboxCount">4</b></button>
+            <button type="button" data-action="team"><i>◎</i><span>Team</span></button>
+            <button type="button" data-action="approvals"><i>✓</i><span>Approvals</span><b id="approvalCount">7</b></button>
+            <button type="button" data-action="role-access"><i>◇</i><span>Role &amp; access</span></button>
             <button type="button" data-action="environment-keys"><i>⌘</i><span>Environment keys</span><b>L0</b></button>
           </div>
           <div class="menu-section">
             <span class="menu-label">REFERENCE</span>
-            <button type="button"><i>↗</i><span>Resources</span></button>
-            <button type="button"><i>✦</i><span>AINAA</span></button>
+            <button type="button" data-action="resources"><i>↗</i><span>Resources</span></button>
+            <button type="button" data-action="ainaa"><i>✦</i><span>AINAA</span></button>
           </div>
           <div class="menu-footer">
             <button type="button" data-action="theme"><span>Light mode</span><i class="theme-track"><b></b></i></button>
-            <button type="button"><span>Sign out</span><i>↗</i></button>
+            <button type="button" data-action="sign-out"><span>Sign out</span><i>↗</i></button>
           </div>
         </div>
       </aside>
@@ -84,9 +85,9 @@
             <div class="search-dropdown" id="searchDropdown" aria-label="Universal search results"></div>
           </div>
           <div class="top-actions">
-            <button class="connection-button" id="connectionButton" type="button"><span class="connection-dot"></span><span class="connection-label">Live</span></button>
-            <button class="jobs-button" id="jobsButton" type="button" aria-expanded="false">Jobs <span class="job-count" id="jobCount">1</span></button>
-            <button class="icon-button" type="button" aria-label="Notifications"><span>◌</span><i></i></button>
+            <button class="connection-button" id="connectionButton" type="button" data-action="connection-status"><span class="connection-dot"></span><span class="connection-label">Saved locally</span></button>
+            <button class="jobs-button" id="jobsButton" type="button" aria-expanded="false">Jobs <span class="job-count" id="jobCount">0</span></button>
+            <button class="icon-button" type="button" data-action="notifications" aria-label="Notifications"><span>◌</span><i></i></button>
           </div>
         </header>
         <main class="dashboard" id="dashboard"></main>
@@ -116,7 +117,7 @@
         <div class="job-icon spinning">↻</div>
         <div class="job-main"><div><strong id="jobTitle">Refresh UIC summaries</strong><span id="jobPercent">62%</span></div><p id="jobDetail">31 of 50 voices processed</p><div class="job-progress"><i id="jobProgress" style="width:62%"></i></div></div>
       </div>
-      <button class="job-history-button" type="button">View job history <span>→</span></button>
+      <button class="job-history-button" type="button" data-action="job-history">View job history <span>→</span></button>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite">
@@ -125,5 +126,6 @@
     </div>
     <div class="mobile-backdrop" id="mobileBackdrop"></div>
     <script src="./app.js"></script>
+    <script src="./product.js"></script>
   </body>
 </html>

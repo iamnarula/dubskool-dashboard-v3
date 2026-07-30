@@ -233,7 +233,8 @@ function metricsGrid(page = state.page) {
   return `<section class="metrics-grid page-enter">${metrics[page].map(metricCard).join("")}</section>`;
 }
 function pageHeading(eyebrow, title, copy, actions = "") {
-  return `<section class="page-heading page-enter"><div><div class="heading-meta"><span class="live-label"><i></i>${eyebrow}</span><span>Updated 12:41</span><span class="cached-pill">cached + refreshing</span></div><h1>${title}</h1><p>${copy}</p></div><div class="heading-actions">${actions}</div></section>`;
+  const updated = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  return `<section class="page-heading page-enter"><div><div class="heading-meta"><span class="live-label"><i></i>${eyebrow}</span><span>Saved ${updated}</span><span class="cached-pill">autosave on</span></div><h1>${title}</h1><p>${copy}</p></div><div class="heading-actions">${actions}</div></section>`;
 }
 function pageSearch(placeholder, countLabel, extras = "") {
   const query = state.pageQueries[state.page] || "";
@@ -252,9 +253,9 @@ function pageTabs(page, labels) {
 
 function overviewTemplate() {
   const queue = voices.filter((voice) => voice.status !== "Public ready").slice(0, 5);
-  return `${pageHeading("MARKET OPEN", "Today’s operating read.", "Movement, human review, pipeline, money and consent—one desk, ordered by consequence.",
-    `<button class="secondary-button" type="button" data-action="simulate-offline">Test fallback</button><button class="primary-button" type="button" data-action="refresh"><span class="refresh-mark">↻</span><span>Refresh snapshot</span></button>`)}
-    <div class="fallback-banner hidden" id="fallbackBanner"><span>!</span><div><strong>Fresh registry data is unavailable</strong><p>Showing the last confirmed snapshot from 12:41. Work remains available.</p></div><button type="button" data-action="retry">Retry</button></div>
+  return `${pageHeading("WORKSPACE TODAY", "Today’s operating read.", "Movement, human review, pipeline, money and consent—one desk, ordered by consequence.",
+    `<button class="secondary-button" type="button" data-action="simulate-offline">Test offline state</button><button class="primary-button" type="button" data-action="refresh"><span class="refresh-mark">↻</span><span>Refresh workspace</span></button>`)}
+    <div class="fallback-banner hidden" id="fallbackBanner"><span>!</span><div><strong>Cloud sync is unavailable</strong><p>Local records remain editable and autosave continues in this browser.</p></div><button type="button" data-action="retry">Check again</button></div>
     ${metricsGrid()}
     <section class="overview-grid page-enter">
       <div class="panel queue-panel">
@@ -263,11 +264,11 @@ function overviewTemplate() {
         ${queue.map((voice) => `<div class="data-row queue-cols"><div class="entity-cell">${planet(voice.id, voice.avatar, voice.name)}<button type="button" data-open-voice="${voice.id}"><strong>${voice.name}</strong><small>${voice.artist} · ${voice.language}</small></button></div><span class="signal-chip">${voice.signal}</span><button class="row-reason" type="button" data-open-voice="${voice.id}">${voice.status}</button><time>${voice.updated}</time><button class="row-chevron" type="button" data-open-voice="${voice.id}">›</button></div>`).join("")}
       </div>
       <aside class="right-rail">
-        <section class="panel compact-panel"><div class="panel-header compact"><div><span class="eyebrow">MOVEMENT</span><h2>7-day lift</h2></div><span class="fresh-badge">LIVE</span></div>
+        <section class="panel compact-panel"><div class="panel-header compact"><div><span class="eyebrow">MOVEMENT</span><h2>7-day lift</h2></div><span class="fresh-badge">LOCAL</span></div>
           ${voices.slice(0, 4).map((voice, index) => `<div class="mover-row"><span class="rank">0${index + 1}</span>${planet(voice.id, voice.avatar, voice.name)}<button type="button" data-open-voice="${voice.id}"><strong>${voice.name}</strong><small>${voice.language}</small></button><b>+${31 - index * 5}%</b></div>`).join("")}
         </section>
         <section class="panel compact-panel service-panel"><div class="panel-header compact"><div><span class="eyebrow">SERVICE</span><h2>Data health</h2></div>${statusPill("Healthy")}</div>
-          <div class="fact-row"><span>Console API</span><strong>118 ms</strong></div><div class="fact-row"><span>UIC identity cache</span><strong>24 ms</strong></div><div class="fact-row"><span>Registry coverage</span><strong>99.8%</strong></div><div class="data-stamp"><span>Last confirmed</span><strong>12:41:08</strong></div>
+          <div class="fact-row"><span>Browser workspace</span><strong>Healthy</strong></div><div class="fact-row"><span>Autosave</span><strong>On</strong></div><div class="fact-row"><span>Loaded records</span><strong>${voices.length + artists.length + pipelineItems.length + growItems.length}</strong></div><div class="data-stamp"><span>Storage mode</span><strong>Local first</strong></div>
         </section>
       </aside>
     </section>`;
@@ -283,26 +284,26 @@ function statsRows() {
   return ranked.map((voice, index) => `<div class="data-row stats-cols"><div class="entity-cell"><b class="rank-number">${String(index + 1).padStart(2, "0")}</b>${planet(voice.id, voice.avatar, voice.name)}<button type="button" data-open-voice="${voice.id}"><strong>${voice.name}</strong><small>${voice.artist} · ${voice.penName}</small></button></div><strong class="number">${formatUsage(voice.usageDaily)}</strong><strong class="number">${formatUsage(voice.plays)}</strong><strong class="number">${formatUsage(voice.usage1y)}</strong><span class="positive">+${Math.max(4, 28 - index * 3)}%</span><span class="cause-copy">${index < 5 ? "Observed demand" : "No material event"}</span><button class="row-chevron" type="button" data-open-voice="${voice.id}">›</button></div>`).join("");
 }
 function statsTemplate() {
-  return `${pageHeading("MARKET BOARD", "Stats.", "A confirmed market read for movement, demand and data coverage—separate from operational task queues.",
-    `<button class="secondary-button" type="button">7 days</button><button class="primary-button" type="button" data-action="refresh"><span class="refresh-mark">↻</span><span>Refresh snapshot</span></button>`)}
+  return `${pageHeading("USAGE BOARD", "Stats.", "A workspace read for movement, demand and record coverage—separate from operational task queues.",
+    `<button class="secondary-button" type="button" data-action="stats-range">7 days</button><button class="primary-button" type="button" data-action="refresh"><span class="refresh-mark">↻</span><span>Refresh workspace</span></button>`)}
     ${metricsGrid("stats")}
     <section class="stats-layout page-enter">
       <div class="panel stats-chart-panel">
-        <div class="panel-header"><div><span class="eyebrow">VOICE MARKET INDEX</span><h2>Confirmed movement</h2><p>Cached aggregate first; provider details hydrate independently.</p></div>${pageTabs("stats", ["Day", "Week", "Month", "Year"])}</div>
-        <div class="stats-index"><strong>118.4</strong><span>+3.1%</span><small>Baseline 100 · 30 Jul 2026</small></div>
+        <div class="panel-header"><div><span class="eyebrow">VOICE USAGE INDEX</span><h2>Workspace movement</h2><p>Current identity totals load first; detailed views hydrate independently.</p></div>${pageTabs("stats", ["Day", "Week", "Month", "Year"])}</div>
+        <div class="stats-index"><strong>${metrics.stats[0].value}</strong><span>${metrics.stats[0].delta}</span><small>${metrics.stats[0].helper}</small></div>
         <div class="stats-chart-wrap">${lineChart([98,103,101,106,109,108,112,114,113,117,118.4], "green", true)}</div>
       </div>
       <aside class="panel stats-health">
         <div class="panel-header compact"><div><span class="eyebrow">DATA HEALTH</span><h2>Snapshot contract</h2></div>${statusPill("Healthy")}</div>
-        <div class="fact-row"><span>Expected voice rows</span><strong>480</strong></div>
-        <div class="fact-row"><span>Confirmed rows</span><strong>479</strong></div>
-        <div class="fact-row"><span>Stale provider rows</span><strong>1</strong></div>
-        <div class="fact-row"><span>Last complete rollup</span><strong>12:41 IST</strong></div>
-        <div class="tier-note"><strong>Free-tier safe</strong><p>Precomputed snapshots prevent every page visit from rebuilding heavy aggregates.</p></div>
+        <div class="fact-row"><span>Workspace voices</span><strong>${voices.length}</strong></div>
+        <div class="fact-row"><span>Public ready</span><strong>${voices.filter((voice) => voice.status === "Public ready").length}</strong></div>
+        <div class="fact-row"><span>Artists</span><strong>${artists.length}</strong></div>
+        <div class="fact-row"><span>Storage</span><strong>Current browser</strong></div>
+        <div class="tier-note"><strong>Local-first performance</strong><p>Page reads do not wait for a server; long work stays in the background queue.</p></div>
       </aside>
     </section>
     <section class="panel library-panel page-enter">
-      ${pageSearch("Filter this market tape by voice, artist, pen name or language", `${filteredStatsVoices().length} representative rows · 480 market total`, `<button class="toolbar-button" type="button">Movement ≥ 5%</button><button class="toolbar-button" type="button">Columns</button>`)}
+      ${pageSearch("Filter usage records by voice, artist, pen name or language", `${filteredStatsVoices().length} visible · ${voices.length} total`, `<button class="toolbar-button" type="button" data-action="toggle-movement-filter">Movement ≥ 5%</button><button class="toolbar-button" type="button" data-action="columns">Columns</button>`)}
       <div class="data-head stats-cols"><span>Rank / voice</span><span>Estimated day</span><span>7-day</span><span>1-year</span><span>Movement</span><span>Cause</span><span></span></div>
       <div id="pageResults">${statsRows()}</div>
     </section>`;
@@ -332,14 +333,14 @@ function voicesRows() {
 }
 function voicesTemplate() {
   return `${pageHeading("VOICE OPERATING DESK", "Voices.", "Find, listen, describe and publish voices with human-confirmed Voice OS language.",
-    `<button class="secondary-button" type="button">Saved views</button><button class="primary-button" type="button" data-action="new-voice">＋ Add voice</button>`)}
+    `<button class="secondary-button" type="button" data-action="saved-views">Saved views</button><button class="primary-button" type="button" data-action="new-voice">＋ Add voice</button>`)}
     ${metricsGrid()}
     <section class="panel library-panel page-enter">
-      ${pageSearch("Search this library by ID, artist, pen name, language, tag or use case", `${filteredVoices().length} loaded · 481 total`,
-        `${pageTabs("voices", ["All", "Needs review", "Public ready"])}<button class="toolbar-button" type="button">Queue: All</button><button class="toolbar-button" type="button">Platform</button><button class="toolbar-button" type="button">IDs on</button><button class="toolbar-button" type="button">Columns</button>`)}
+      ${pageSearch("Search this library by ID, artist, pen name, language, tag or use case", `${filteredVoices().length} visible · ${voices.length} total`,
+        `${pageTabs("voices", ["All", "Needs review", "Public ready"])}<button class="toolbar-button" type="button" data-action="voice-queue">Queue: All</button><button class="toolbar-button" type="button" data-action="platform-filter">Platform</button><button class="toolbar-button active" type="button" data-action="toggle-ids">IDs on</button><button class="toolbar-button" type="button" data-action="columns">Columns</button>`)}
       <div class="data-head voice-live-cols"><span>Voice</span><span>Artist</span><span>Fit</span><span>Daily</span><span>1 year</span><span>7 days</span><span>Published</span><span></span></div>
       <div id="pageResults">${voicesRows()}</div>
-      <div class="table-footer"><span>Loaded ${filteredVoices().length} representative rows · 481 server total</span><span>Avatar is the only sample control · totals remain independent from loaded rows.</span></div>
+      <div class="table-footer"><span>${filteredVoices().length} visible · ${voices.length} workspace voices</span><span>Avatar is the only sample control · changes save in this browser.</span></div>
     </section>`;
 }
 
@@ -373,11 +374,11 @@ function artistsRows() {
 }
 function artistsTemplate() {
   return `${pageHeading("ARTIST OPERATING DESK", "Artists.", "See the real hierarchy—artist, pen names and voices—without flattening relationships into decorative profiles.",
-    `<button class="secondary-button" type="button">Export roster</button><button class="primary-button" type="button">＋ Add artist</button>`)}
+    `<button class="secondary-button" type="button" data-action="export-roster">Export roster</button><button class="primary-button" type="button" data-action="new-artist">＋ Add artist</button>`)}
     ${metricsGrid()}
     <section class="panel artist-list page-enter">
-      ${pageSearch("Search this roster by artist, pen name, language, partner or state", `${filteredArtists().length} loaded · 126 total`,
-        `${pageTabs("artists", ["All", "Follow-up", "Current"])}<button class="toolbar-button" type="button">Partner</button><button class="toolbar-button" type="button">Platform</button><button class="toolbar-button" type="button">Columns</button>`)}
+      ${pageSearch("Search this roster by artist, pen name, language, partner or state", `${filteredArtists().length} visible · ${artists.length} total`,
+        `${pageTabs("artists", ["All", "Follow-up", "Current"])}<button class="toolbar-button" type="button" data-action="partner-filter">Partner</button><button class="toolbar-button" type="button" data-action="platform-filter">Platform</button><button class="toolbar-button" type="button" data-action="columns">Columns</button>`)}
       <div class="data-head artist-live-cols"><span>Artist</span><span>Partner</span><span>Voices</span><span>Last published</span><span>Languages</span><span>Work</span><span></span></div>
       <div id="pageResults">${artistsRows()}</div>
       <div class="table-footer"><span>Expand an artist to inspect pen names and voice leaves.</span><span>Detail requests load only when a row opens.</span></div>
@@ -399,14 +400,14 @@ function pipelineRows() {
 }
 function pipelineTemplate() {
   return `${pageHeading("TALENT PIPELINE", "Pipeline.", "Onboarding, qualified leads and internal suggestions in one connected operating flow.",
-    `<button class="secondary-button" type="button">Import</button><button class="primary-button" type="button" data-action="new-pipeline">＋ New record</button>`)}
+    `<button class="secondary-button" type="button" data-action="import-workspace">Import</button><button class="primary-button" type="button" data-action="new-pipeline">＋ New record</button>`)}
     ${metricsGrid()}
     <section class="pipeline-flow page-enter">
       <div><span>01</span><strong>Onboarding</strong><small>Identity → samples → consent</small><b>6</b></div><i>→</i><div><span>02</span><strong>Leads</strong><small>Qualify → owner → outreach</small><b>5</b></div><i>→</i><div><span>03</span><strong>Suggestions</strong><small>Review → accept → schedule</small><b>6</b></div>
     </section>
     <section class="panel library-panel page-enter">
-      ${pageSearch("Search this pipeline by name, company, ID, owner or next action", `${filteredPipeline().length} loaded · 17 open`,
-        `${pageTabs("pipeline", ["All", "Onboarding", "Leads", "Suggestions"])}<button class="toolbar-button" type="button">Owner</button>`)}
+      ${pageSearch("Search this pipeline by name, company, ID, owner or next action", `${filteredPipeline().length} visible · ${pipelineItems.length} open`,
+        `${pageTabs("pipeline", ["All", "Onboarding", "Leads", "Suggestions"])}<button class="toolbar-button" type="button" data-action="owner-filter">Owner</button>`)}
       <div class="data-head pipeline-cols"><span>Record</span><span>Stage</span><span>Owner</span><span>Next action</span><span>Age</span><span>Fit</span><span></span></div>
       <div id="pageResults">${pipelineRows()}</div>
     </section>`;
@@ -418,14 +419,14 @@ function filteredGrow() {
 }
 function growBoardHtml() {
   return ["Research", "Draft", "Ready"].map((stage) => `<div class="grow-column"><div class="grow-column-head"><div><span class="eyebrow">${stage.toUpperCase()}</span><h2>${stage}</h2><p>${stage === "Research" ? "Signals and suitable targets" : stage === "Draft" ? "Human message review" : "Approved to action"}</p></div><b>${filteredGrow().filter((item) => item.stage === stage).length}</b></div>
-    <div class="grow-card-list">${filteredGrow().filter((item) => item.stage === stage).map((item) => { const voice = voiceById(item.voiceId); return `<article class="grow-card"><div class="grow-card-top"><span>${item.due}</span><strong>${item.score}% fit</strong></div><h3>${item.name}</h3><p>${item.note}</p><div class="grow-voice">${planet(voice.id, voice.avatar, voice.name)}<button type="button" data-open-voice="${voice.id}"><strong>${voice.name}</strong><small>${item.owner} · ${voice.language}</small></button></div><button class="grow-open" type="button" data-open-voice="${voice.id}">Inspect context ↗</button></article>`; }).join("") || `<div class="column-empty">No matching work</div>`}</div>
+    <div class="grow-card-list">${filteredGrow().filter((item) => item.stage === stage).map((item) => { const voice = voiceById(item.voiceId); return `<article class="grow-card" data-grow-card="${item.id}"><div class="grow-card-top"><span>${item.due}</span><strong>${item.score}% fit</strong></div><h3>${item.name}</h3><p>${item.note}</p><div class="grow-voice">${planet(voice.id, voice.avatar, voice.name)}<button type="button" data-open-voice="${voice.id}"><strong>${voice.name}</strong><small>${item.owner} · ${voice.language}</small></button></div><div class="grow-card-actions"><button class="grow-open" type="button" data-grow-id="${item.id}">Open brief ↗</button><button class="grow-advance" type="button" data-grow-advance="${item.id}">${item.stage === "Ready" ? "Complete" : "Advance"} →</button></div></article>`; }).join("") || `<div class="column-empty">No matching work</div>`}</div>
   </div>`).join("");
 }
 function growTemplate() {
   return `${pageHeading("OPPORTUNITY DESK", "Grow.", "Research, match, draft and publish without losing the human reason behind the recommendation.",
-    `<button class="secondary-button" type="button">View outcomes</button><button class="primary-button" type="button" data-action="run-grow"><span>✦</span> Run research</button>`)}
+    `<button class="secondary-button" type="button" data-action="grow-outcomes">View outcomes</button><button class="primary-button" type="button" data-action="new-grow"><span>＋</span> New brief</button><button class="primary-button" type="button" data-action="run-grow"><span>✦</span> Run research</button>`)}
     ${metricsGrid()}
-    <section class="page-enter">${pageSearch("Filter Grow work by brief, voice, owner or stage", `${filteredGrow().length} visible actions`, `<button class="toolbar-button" type="button">Fit ≥ 80%</button><button class="toolbar-button" type="button">Owner</button>`)}</section>
+    <section class="page-enter">${pageSearch("Filter Grow work by brief, voice, owner or stage", `${filteredGrow().length} visible actions`, `<button class="toolbar-button" type="button" data-action="toggle-fit-filter">Fit ≥ 80%</button><button class="toolbar-button" type="button" data-action="owner-filter">Owner</button>`)}</section>
     <section class="grow-board page-enter" id="pageResults">${growBoardHtml()}</section>`;
 }
 
@@ -441,7 +442,7 @@ function activityRows() {
 }
 function activityTemplate() {
   return `${pageHeading("AUDIT TRAIL", "Activity.", "A searchable, readable history of human decisions, automation and external synchronization.",
-    `<button class="secondary-button" type="button">Export log</button><button class="primary-button" type="button">Create digest</button>`)}
+    `<button class="secondary-button" type="button" data-action="export-activity">Export log</button><button class="primary-button" type="button" data-action="create-digest">Create digest</button>`)}
     ${metricsGrid()}
     <section class="activity-layout page-enter">
       <div class="panel activity-feed">${pageSearch("Filter this log by actor, entity, action or type", `${filteredActivity().length} visible events`, pageTabs("activity", ["All", "Voice", "Grow", "Consent"]))}<div class="date-divider"><span>TODAY · 30 JULY</span><i></i></div><div id="pageResults">${activityRows()}</div></div>
@@ -460,13 +461,13 @@ function financeRows() {
 }
 function financeTemplate() {
   return `${pageHeading("PAYOUT DESK", "Finance.", "Confirmed usage, reward rules and human exceptions for the current artist cycle.",
-    `<button class="secondary-button" type="button">Download read</button><button class="primary-button" type="button" data-action="reconcile">Reconcile cycle</button>`)}
+    `<button class="secondary-button" type="button" data-action="export-finance">Download read</button><button class="primary-button" type="button" data-action="reconcile">Reconcile cycle</button>`)}
     ${metricsGrid()}
     <section class="panel library-panel page-enter">
-      ${pageSearch("Search this cycle by artist, pen name, partner or state", `${filteredFinanceArtists().length} loaded · 126 total`, `<button class="toolbar-button" type="button">July 2026</button><button class="toolbar-button" type="button">Exceptions</button>`)}
+      ${pageSearch("Search this cycle by artist, pen name, partner or state", `${filteredFinanceArtists().length} visible · ${artists.length} total`, `<button class="toolbar-button" type="button" data-action="finance-cycle">July 2026</button><button class="toolbar-button" type="button" data-action="finance-exceptions">Exceptions</button>`)}
       <div class="data-head finance-cols"><span>Artist</span><span>Usage</span><span>Movement</span><span>Amount</span><span>Status</span><span></span></div>
       <div id="pageResults">${financeRows()}</div>
-      <div class="table-footer"><span>Amounts use confirmed per-voice rewards</span><span>Role-gated production fields are represented, not exposed.</span></div>
+      <div class="table-footer"><span>Amounts use current workspace reward records</span><span>Private production fields are not exposed.</span></div>
     </section>`;
 }
 
@@ -475,7 +476,7 @@ function emptyState(title, copy, page) {
 }
 function pageSkeleton(page) {
   const [title] = pageMeta[page];
-  return `<section class="page-heading"><div><div class="skeleton-line tiny"></div><div class="skeleton-line title"></div><div class="skeleton-line copy"></div></div></section><section class="metrics-grid">${[1,2,3,4].map(() => `<div class="metric-card skeleton-card"><i></i><b></b><span></span></div>`).join("")}</section><section class="panel page-skeleton"><div class="spinner"></div><strong>Opening ${title}</strong><small>Identity and cached counts first</small></section>`;
+  return `<section class="page-heading"><div><div class="skeleton-line tiny"></div><div class="skeleton-line title"></div><div class="skeleton-line copy"></div></div></section><section class="metrics-grid">${[1,2,3,4].map(() => `<div class="metric-card skeleton-card"><i></i><b></b><span></span></div>`).join("")}</section><section class="panel page-skeleton"><div class="spinner"></div><strong>Opening ${title}</strong><small>Loading identity and workspace records</small></section>`;
 }
 function renderPage() {
   const templates = { overview: overviewTemplate, stats: statsTemplate, voices: voicesTemplate, artists: artistsTemplate, pipeline: pipelineTemplate, grow: growTemplate, activity: activityTemplate, finance: financeTemplate };
@@ -696,7 +697,7 @@ function openMetric(key) {
 function renderMetric() {
   const item = state.metric; if (!item) return;
   els.metricModalBody.innerHTML = `<header class="metric-modal-head"><div><span class="eyebrow">METRIC DETAIL · 7 DAYS</span><h2 id="metricTitle">${item.label}</h2><p>${item.definition}</p></div><button type="button" data-close-metric aria-label="Close metric detail">×</button></header>
-    <div class="metric-modal-value"><div><strong>${item.value}</strong><span class="${item.tone}">${item.delta}</span><p>${item.helper}</p></div><div class="coverage-note"><span><i></i> CONFIRMED SNAPSHOT</span><strong>99.8% coverage</strong><small>Updated 12:41:08</small></div></div>
+    <div class="metric-modal-value"><div><strong>${item.value}</strong><span class="${item.tone}">${item.delta}</span><p>${item.helper}</p></div><div class="coverage-note"><span><i></i> WORKSPACE READ</span><strong>${voices.length + artists.length} identity records</strong><small>Autosaved in this browser</small></div></div>
     <section class="metric-chart-card"><div class="chart-label"><span>7-DAY MOVEMENT</span><strong>Daily confirmed values</strong></div>${lineChart(item.series, item.tone, true)}<div class="chart-days"><span>24 Jul</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30 Jul</span></div></section>
     ${state.metricLoaded ? `<section class="metric-breakdown"><div><span class="eyebrow">BREAKDOWN</span><h3>What makes up this number</h3></div><div>${item.breakdown.map(([label, value]) => `<span><small>${label}</small><strong>${value}</strong></span>`).join("")}</div></section>` : `<section class="metric-breakdown loading"><span class="spinner"></span><div><strong>Loading record breakdown</strong><small>The confirmed headline stays available.</small></div></section>`}
     <footer class="metric-modal-foot"><span>Missing data is never counted as zero.</span><button type="button" data-metric-route="${item.href}">Open filtered ${item.href} view ↗</button></footer>`;
@@ -722,25 +723,25 @@ function renderEnvironmentKeys() {
       <div class="section-title"><h3>Keys available in this environment</h3><span>${keys.length} CONFIGURED</span></div>
       <div class="key-list">${keys.map((key) => `<article class="key-card">
         <div class="key-card-head"><span class="provider-mark">${key.provider.slice(0, 2).toUpperCase()}</span><div><strong>${key.provider} · ${key.name}</strong><small>${key.environment.toUpperCase()} · ${key.masked}</small></div>${statusPill(key.status)}</div>
-        <div class="key-budget"><span><small>Monthly cap</small><strong>${formatMoney(key.budget)}</strong></span><span><small>Mock spend</small><strong>${formatMoney(key.spent)}</strong></span><i><b style="width:${Math.min(100, key.spent / key.budget * 100)}%"></b></i></div>
+        <div class="key-budget"><span><small>Monthly cap</small><strong>${formatMoney(key.budget)}</strong></span><span><small>Tracked spend</small><strong>${formatMoney(key.spent)}</strong></span><i><b style="width:${key.budget ? Math.min(100, key.spent / key.budget * 100) : 0}%"></b></i></div>
         <div class="tag-list">${key.modules.map((module) => `<span>${module}</span>`).join("")}</div>
         <footer><span>Created by Prashant · usage audited</span><button type="button" data-remove-key="${key.id}">Disable</button></footer>
       </article>`).join("")}</div>
       <div class="secret-policy"><span>⌾</span><div><strong>Raw keys never return to the client</strong><p>The production API should store encrypted ciphertext and return only provider, scope, budget, audit metadata and a masked suffix.</p></div></div>
     </section>
     <form class="key-form" id="environmentKeyForm">
-      <div><span class="eyebrow">ADD PROVIDER ACCESS</span><h3>New L0 key</h3><p>This public demo stores only the masked suffix for the current browser session.</p></div>
+      <div><span class="eyebrow">ADD PROVIDER ACCESS</span><h3>New L0 key</h3><p>This workspace stores provider metadata and the masked suffix only. Raw values are discarded.</p></div>
       <label>Provider<select name="provider"><option>ElevenLabs</option><option>OpenAI</option><option>Anthropic</option><option>Google AI</option></select></label>
       <label>Key name<input name="keyName" value="Primary" autocomplete="off"></label>
       <label>API key<input name="rawKey" type="password" placeholder="Paste once; never shown again" autocomplete="new-password" required></label>
       <div class="form-pair"><label>Environment<select name="environment"><option value="test">Test</option><option value="live">Live</option></select></label><label>Monthly cap (INR)<input name="budget" type="number" min="0" step="100" value="5000"></label></div>
       <fieldset><legend>Allowed modules</legend><label><input type="checkbox" name="module" value="Voices" checked> Voices</label><label><input type="checkbox" name="module" value="Provider test lab" checked> Provider test lab</label><label><input type="checkbox" name="module" value="Grow research"> Grow research</label></fieldset>
       <label>Allowed users<input name="users" value="L0 owner" placeholder="L0 owner, named staff"></label>
-      <button class="primary-button save-key" type="submit"><span>Save encrypted key</span></button>
-      <small class="form-footnote">Mock flow only · no provider request is made and no raw secret is persisted.</small>
+      <button class="primary-button save-key" type="submit"><span>Save key metadata</span></button>
+      <small class="form-footnote">No provider request is made. The raw secret is discarded and never persisted.</small>
     </form>
   </div>
-  <footer class="utility-architecture"><span><b>01</b> Browser submits once</span><i>→</i><span><b>02</b> Render validates + encrypts</span><i>→</i><span><b>03</b> Mongo stores ciphertext</span><i>→</i><span><b>04</b> Scoped server-side use</span></footer>`;
+  <footer class="utility-architecture"><span><b>01</b> Current product masks metadata</span><i>→</i><span><b>02</b> Authenticated API required</span><i>→</i><span><b>03</b> Server-side encryption</span><i>→</i><span><b>04</b> Scoped provider use</span></footer>`;
 }
 function closeUtility() {
   els.utilityModal.classList.remove("open"); els.utilityModal.setAttribute("aria-hidden", "true"); updateScrim();
@@ -787,12 +788,12 @@ function openGlobalResult(button) {
 function updatePageResults() {
   const results = $("#pageResults"); if (!results) return;
   let count = "";
-  if (state.page === "stats") { results.innerHTML = statsRows(); count = `${filteredStatsVoices().length} representative rows · 480 market total`; }
-  else if (state.page === "voices") { results.innerHTML = voicesRows(); count = `${filteredVoices().length} loaded · 481 total`; }
-  else if (state.page === "artists") { results.innerHTML = artistsRows(); count = `${filteredArtists().length} loaded · 126 total`; }
-  else if (state.page === "pipeline") { results.innerHTML = pipelineRows(); count = `${filteredPipeline().length} loaded · 17 open`; }
+  if (state.page === "stats") { results.innerHTML = statsRows(); count = `${filteredStatsVoices().length} visible · ${voices.length} total`; }
+  else if (state.page === "voices") { results.innerHTML = voicesRows(); count = `${filteredVoices().length} visible · ${voices.length} total`; }
+  else if (state.page === "artists") { results.innerHTML = artistsRows(); count = `${filteredArtists().length} visible · ${artists.length} total`; }
+  else if (state.page === "pipeline") { results.innerHTML = pipelineRows(); count = `${filteredPipeline().length} visible · ${pipelineItems.length} open`; }
   else if (state.page === "activity") { results.innerHTML = activityRows(); count = `${filteredActivity().length} visible events`; }
-  else if (state.page === "finance") { results.innerHTML = financeRows(); count = `${filteredFinanceArtists().length} loaded · 126 total`; }
+  else if (state.page === "finance") { results.innerHTML = financeRows(); count = `${filteredFinanceArtists().length} visible · ${artists.length} total`; }
   else if (state.page === "grow") { results.innerHTML = growBoardHtml(); count = `${filteredGrow().length} visible actions`; }
   const countEl = $("#pageCount"); if (countEl) countEl.textContent = count;
   refreshPlanets();
@@ -868,24 +869,24 @@ document.addEventListener("click", (event) => {
   if (event.target.closest("[data-close-utility]")) { closeUtility(); return; }
   const removeKey = event.target.closest("[data-remove-key]"); if (removeKey) {
     state.environmentKeys = state.environmentKeys.filter((key) => key.id !== removeKey.dataset.removeKey);
-    renderEnvironmentKeys(); showToast("Key disabled", "Mock access was removed from this demo session."); return;
+    renderEnvironmentKeys(); showToast("Key metadata removed", "The provider record was removed from this browser."); return;
   }
   const globalResult = event.target.closest("[data-global-type]"); if (globalResult) { openGlobalResult(globalResult); return; }
   const tab = event.target.closest("[data-page-tab]"); if (tab) { state.pageTabs[state.page] = tab.dataset.pageTab; renderPage(); return; }
   const uicTab = event.target.closest("[data-uic-tab]"); if (uicTab && state.uic) { state.uic.tab = uicTab.dataset.uicTab; renderUIC(); hydrateUICTab(); return; }
   const clearPage = event.target.closest("[data-clear-page]"); if (clearPage) { state.pageQueries[clearPage.dataset.clearPage] = ""; renderPage(); return; }
-  const pipeline = event.target.closest("[data-pipeline]"); if (pipeline) { showToast("Pipeline record opened", `${pipeline.dataset.pipeline} · mock detail flow`); return; }
+  const pipeline = event.target.closest("[data-pipeline]"); if (pipeline) { showToast("Pipeline record opened", pipeline.dataset.pipeline); return; }
   const action = event.target.closest("[data-action]")?.dataset.action;
   if (action === "refresh") {
     const button = event.target.closest("button"); button.classList.add("loading"); button.querySelector(".refresh-mark").textContent = "";
-    window.setTimeout(() => { button.classList.remove("loading"); button.querySelector(".refresh-mark").textContent = "↻"; showToast("Snapshot refreshed", "Confirmed at 12:41:08"); }, 850);
+    window.setTimeout(() => { button.classList.remove("loading"); button.querySelector(".refresh-mark").textContent = "↻"; showToast("Workspace refreshed", "Local records are current."); }, 850);
   } else if (action === "simulate-offline") {
     $("#fallbackBanner")?.classList.toggle("hidden");
   } else if (action === "retry") {
-    event.target.textContent = "Checking…"; window.setTimeout(() => { $("#fallbackBanner")?.classList.add("hidden"); showToast("Fresh data restored", "The confirmed snapshot has been replaced."); }, 700);
+    event.target.textContent = "Checking…"; window.setTimeout(() => { $("#fallbackBanner")?.classList.add("hidden"); showToast("Workspace available", "Local editing and autosave are ready."); }, 700);
   } else if (action === "run-grow") startJob("Grow research across 6 voice matches");
   else if (action === "reconcile") startJob("Reconcile July payout cycle");
-  else if (action === "new-voice" || action === "new-pipeline") showToast("Prototype action", "No production data is changed.");
+  else if (action === "new-voice" || action === "new-pipeline") showToast("Opening editor", "Preparing a persistent workspace record.");
   else if (action === "save-opinion") saveHumanOpinion();
   else if (action === "uic-next") { closeUIC(); showToast("Review saved", "The next queue item is ready."); }
   else if (action === "theme") showToast("Theme demo", "The production preference would persist per account.");
@@ -901,19 +902,19 @@ document.addEventListener("submit", (event) => {
   const raw = String(data.get("rawKey") || "");
   const suffix = raw.slice(-4).toUpperCase().padStart(4, "•");
   state.environmentKeys.unshift({
-    id: `mock-${Date.now()}`,
+    id: `key-${Date.now()}`,
     provider: String(data.get("provider") || "Provider"),
     name: String(data.get("keyName") || "Primary"),
     environment: String(data.get("environment") || "test"),
     masked: `••••••${suffix}`,
     budget: Number(data.get("budget") || 0),
     modules: data.getAll("module").map(String),
-    status: "Mock saved",
+    status: "Metadata saved",
     spent: 0,
   });
   event.target.reset();
   renderEnvironmentKeys();
-  showToast("Masked key saved", "The raw value was discarded immediately in this public demo.");
+  showToast("Masked key metadata saved", "The raw value was discarded immediately and was not stored.");
 });
 document.addEventListener("input", (event) => {
   if (event.target.id === "pageSearch") { state.pageQueries[state.page] = event.target.value; showPageSearchLoading(); }

@@ -8,7 +8,7 @@ const outputDirectory = path.join(projectRoot, "dist");
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
-for (const file of ["index.html", "app.js", "styles.css"]) {
+for (const file of ["index.html", "app.js", "product.js", "styles.css"]) {
   await cp(path.join(projectRoot, file), path.join(outputDirectory, file));
 }
 
